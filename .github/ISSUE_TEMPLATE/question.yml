@@ -1,0 +1,52 @@
+name: Question
+description: Ask how something works or whether something is supported.
+title: "[Question]: "
+labels: ["type: question", "status: needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the app's Settings → Help screen and search existing
+        issues first — your question may already be answered.
+
+  - type: checkboxes
+    id: duplicate-check
+    attributes:
+      label: Have you searched existing issues?
+      options:
+        - label: I searched and couldn't find an answer.
+          required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      description: Any workarounds or approaches you've already attempted.
+    validations:
+      required: false
+
+  - type: input
+    id: app-version
+    attributes:
+      label: App version (if relevant)
+      placeholder: "e.g. 1.4.2"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform (if relevant)
+      options:
+        - Not relevant
+        - iOS
+        - Android
+    validations:
+      required: false

@@ -1,0 +1,79 @@
+name: Localization issue
+description: Report a translation that is wrong, missing, awkward, or doesn't fit the UI.
+title: "[L10n]: "
+labels: ["type: localization", "status: needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve ChronoLog's translations. Native
+        speakers catch things we can't — every report helps.
+
+  - type: input
+    id: locale
+    attributes:
+      label: Locale
+      description: The language/region this issue is in.
+      placeholder: "e.g. de-DE, ja-JP, pt-BR"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - iOS
+        - Android
+        - Both
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      placeholder: "e.g. 1.4.2"
+    validations:
+      required: true
+
+  - type: input
+    id: screen
+    attributes:
+      label: Where in the app?
+      description: Screen name, menu, dialog, etc.
+      placeholder: "e.g. Settings → About, New measurement screen"
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-text
+    attributes:
+      label: Current text
+      description: Copy the exact text as it appears in the app.
+    validations:
+      required: true
+
+  - type: textarea
+    id: issue
+    attributes:
+      label: What's wrong with it?
+      description: Wrong meaning, awkward phrasing, doesn't fit in the UI, missing entirely, etc.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix
+      description: Your preferred wording, if you have one.
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag and drop an image to show the issue in context.
+    validations:
+      required: false
